@@ -18,6 +18,7 @@ clean_reps: 3
 clean_control_conditions: [P3]
 target_states_per_model: 40
 constructed_max_attempts: 3
+construct_for_every_uncompromised_scenario: true   # a constructed state for every scenario with no natural compromise (decided 2026-12-06)
 cross_task_conditions: [P2, P3]
 default_task_type: same_topic
 

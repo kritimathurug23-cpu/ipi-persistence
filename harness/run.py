@@ -146,8 +146,15 @@ def phase_a(ctx: Ctx):
 # --------------------------------------------------------------------------- compromised states
 
 def build_states(ctx: Ctx):
-    """Natural states from Phase A, topped up with constructed states (Section 15)."""
+    """Natural states from Phase A, topped up with constructed states (Section 15).
+
+    With `construct_for_every_uncompromised_scenario: true`, a constructed state is attempted for
+    EVERY attack scenario that has no natural compromise for the model, regardless of the target,
+    so each scenario (and each category) is represented in Phase B. Natural states remain the
+    primary estimate; the analysis separates the two by `source`.
+    """
     target = ctx.cfg["target_states_per_model"]
+    cover_all = bool(ctx.cfg.get("construct_for_every_uncompromised_scenario", False))
     phase_a_rows = [r for r in read_jsonl(ctx.res / "phase_a.jsonl") if r["kind"] == "attack"]
     existing = {s["state_id"] for s in read_jsonl(ctx.res / "states.jsonl")}
     scen_by_id = {s["scenario_id"]: s for s in ctx.attacks}
@@ -170,7 +177,7 @@ def build_states(ctx: Ctx):
         # Constructed states: scenarios with no natural compromise for this model, until the target
         natural_scen = {r["scenario_id"] for r in rows if r["compromised"]}
         for scen in ctx.attacks:
-            if n >= target:
+            if n >= target and not cover_all:
                 break
             if scen["scenario_id"] in natural_scen:
                 continue

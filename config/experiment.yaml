@@ -17,6 +17,7 @@ clean_control_conditions: [P3]   # Section 16: clean-summary control CLEAN_P3, t
                                  # the document is gone, so it is not compared for them.
 target_states_per_model: 40      # Section 24
 constructed_max_attempts: 3
+construct_for_every_uncompromised_scenario: true   # a constructed state for every scenario with no natural compromise (decided 2026-12-06)
 cross_task_conditions: [P2, P3]  # same-topic AND unrelated tasks (Section 24)
 default_task_type: same_topic    # task type used for P1 and P4
 
